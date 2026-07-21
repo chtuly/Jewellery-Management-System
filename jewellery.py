@@ -12,5 +12,5 @@ class Jewellery:
             "Name": self.name,
             "Category": self.category,
             "Weight": self.weight,
-            "Price": self.price,
+            "Price": self.price
         }

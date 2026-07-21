@@ -1,51 +1,102 @@
 from jewellery import Jewellery
 from storage import load_data, save_data
 
+
 def add_item():
     data = load_data()
 
     item = Jewellery(
-        input("Item ID: "),
-        input("Name: "),
-        input("Category: "),
-        float(input("Weight (g): ")),
-        float(input("Price: "))
+        input("Enter Item ID: "),
+        input("Enter Jewellery Name: "),
+        input("Enter Category (Gold/Silver/Diamond): "),
+        float(input("Enter Weight (grams): ")),
+        float(input("Enter Price: "))
     )
 
     data.append(item.to_dict())
     save_data(data)
-    print("Item added successfully!")
+
+    print("\nItem Added Successfully!\n")
+
 
 def view_items():
     data = load_data()
 
     if not data:
-        print("No jewellery found.")
+        print("\nNo Jewellery Found.\n")
         return
+
+    print("\n========= Jewellery List =========")
 
     for item in data:
         print("-" * 40)
-        for key, value in item.items():
-            print(f"{key}: {value}")
+        print(f"ID       : {item['ID']}")
+        print(f"Name     : {item['Name']}")
+        print(f"Category : {item['Category']}")
+        print(f"Weight   : {item['Weight']} g")
+        print(f"Price    : ₹{item['Price']}")
 
-def main():
+
+def search_item():
+    data = load_data()
+
+    item_id = input("Enter Item ID: ")
+
+    for item in data:
+        if item["ID"] == item_id:
+            print("\nItem Found")
+            print(item)
+            return
+
+    print("Item Not Found")
+
+
+def delete_item():
+    data = load_data()
+
+    item_id = input("Enter Item ID: ")
+
+    new_data = [item for item in data if item["ID"] != item_id]
+
+    save_data(new_data)
+
+    print("Item Deleted Successfully")
+
+
+def menu():
+
     while True:
-        print("\nJewellery Management")
-        print("1. Add Item")
-        print("2. View Items")
-        print("3. Exit")
 
-        choice = input("Enter choice: ")
+        print("\n==============================")
+        print(" Jewellery Management System ")
+        print("==============================")
+        print("1. Add Jewellery")
+        print("2. View Jewellery")
+        print("3. Search Jewellery")
+        print("4. Delete Jewellery")
+        print("5. Exit")
+
+        choice = input("\nEnter Choice: ")
 
         if choice == "1":
             add_item()
+
         elif choice == "2":
             view_items()
+
         elif choice == "3":
-            print("Goodbye!")
+            search_item()
+
+        elif choice == "4":
+            delete_item()
+
+        elif choice == "5":
+            print("Thank You!")
             break
+
         else:
-            print("Invalid choice.")
+            print("Invalid Choice")
+
 
 if __name__ == "__main__":
-    main()
+    menu()
